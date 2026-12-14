@@ -36,6 +36,11 @@ THE SOFTWARE.
 
 #include "code32.h"
 
+#include "wram.h"
+
+/* FBHDA and cursor live in WRAM, the framebuffer stays in VRAM */
+#define VBE_WRAM_PAGES 16
+
 #define IO_IN16
 #define IO_OUT16
 #define IO_IN8
@@ -141,6 +146,11 @@ BOOL VBE_init_hw()
 
  	vram_phy = VBE_get_LFB();
 	
+	if(!wram_init(VBE_WRAM_PAGES * P_SIZE))
+	{
+		return FALSE;
+	}
+
  	if(!FBHDA_init_hw())
  	{
  		return FALSE;
